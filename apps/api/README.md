@@ -1,50 +1,79 @@
-# API Application
+Ticketing Platform Monorepo
 
-## Setup Instructions
+A  event management and ticketing system built with NestJS, PostgreSQL, and Drizzle ORM.
+It features  dynamic pricing algorithms, real-time availability tracking, and robust concurrency handling to prevent overbooking.
 
-1. **Choose your backend framework:**
-   - NestJS (preferred for this assignment)
-   - Express.js
-   - Fastify
+Tech Stack
 
-2. **Install dependencies:**
+Backend: NestJS (TypeScript)
 
-   For NestJS:
+Database: PostgreSQL
 
-```bash
-   pnpm add @nestjs/common @nestjs/core @nestjs/platform-express reflect-metadata rxjs
-   pnpm add -D @nestjs/cli @nestjs/schematics @nestjs/testing
-```
+ORM: Drizzle ORM
 
-For Express:
+Cache (optional): Redis (Upstash)
 
-```bash
-   pnpm add express cors dotenv
-   pnpm add -D @types/express @types/cors @types/node
-```
+Testing: Jest
 
-3. **Update package.json scripts** based on your chosen framework
+Runtime: Node.js v22.17.0
 
-4. **Configure environment variables:**
-   - Copy `.env.example` to `.env`
-   - Update with your database credentials
 
-## Development
 
-```bash
-pnpm dev
-```
+Before running the project, ensure you have:
 
-## Build
+Node.js: v22.17.0 or higher
 
-```bash
-pnpm build
-```
+PostgreSQL: running locally at localhost:5432
 
-## Required Environment Variables
+npm: v10+
+pnpm: v8+
 
-```
-DATABASE_URL=postgresql://user:password@localhost:5432/dbname
-PORT=3001
-NODE_ENV=development
-```
+
+Installation (Under 5 Commands)
+
+# 1. Clone the repository
+git clone <github url>
+cd .\apps\api
+
+# 2. Install dependencies
+pnpm install
+cp .env.example .env
+
+# 3. Set up database
+npm run db:setup // db will get created automatically
+
+# 4. Seed initial data
+npm run seed
+
+# 5. Start the development server
+npm run dev
+
+
+
+Running Tests
+# Run all tests
+npm run test
+
+# Watch mode (live test updates)
+npm run test:watch
+
+# Run with coverage report
+npm run test:cov
+
+environment variable documentation
+DATABASE_URL=            # PostgreSQL connection string
+PORT=                    # Port number for the backend server
+NODE_ENV=                # Environment type (development | production | test)
+
+THRESHOLD_TIME_FOR_DEMANDS=  # Time (in hours) for evaluating demand fluctuations
+
+TIME_WEIGHT=                 # Weight for time-based influence in pricing
+DEMAND_WEIGHT=               # Weight for demand-based influence
+INVENTORY_WEIGHT=            # Weight for inventory-based influence
+
+TIME_RULES=                  # JSON array defining time-based pricing rules
+DEMAND_RULES=                # JSON array defining demand-based pricing rules
+INVENTORY_RULES=             # JSON array defining inventory-based pricing rules
+
+ADMIN_API_KEY=               # Secret key for admin API access
+
